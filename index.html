@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres UTF-8 para soportar tildes y caracteres especiales -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport: hace la página responsiva en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta description: mejora el SEO y describe el contenido de la página -->
+    <meta name="description" content="Refugio Salvaje - Plataforma educativa dedicada a la conservación animal y la biodiversidad de nuestro planeta.">
+    <!-- Título de la página (aparece en la pestaña del navegador) -->
+    <title>Refugio Salvaje – Conservación Animal</title>
+    <!-- Enlace a la hoja de estilos CSS externa -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO Y NAVEGACIÓN ==================== -->
+    <!-- La etiqueta <header> es semántica HTML5 y agrupa el encabezado del sitio -->
+    <header>
+        <!-- Barra de navegación: usa position sticky y Flexbox en CSS -->
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="container">
+                <!-- Logo del sitio -->
+                <div class="logo">
+                    <h1>
+                        <img src="img/logo.png" alt="Logo de Refugio Salvaje" style="height:32px; vertical-align:middle; margin-right:8px; border-radius:4px;">
+                        Refugio Salvaje
+                    </h1>
+                </div>
+                <!-- Botón hamburguesa: visible solo en móvil, controlado por JavaScript -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">☰</button>
+                <!-- Menú de navegación: Flexbox horizontal en desktop, vertical en móvil -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active" aria-current="page">Inicio</a></li>
+                    <li><a href="articulos.html">Artículos</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <!-- La etiqueta <main> indica el contenido principal de la página (HTML5 semántico) -->
+    <main>
+
+        <!-- ==================== SECCIÓN BIENVENIDA ==================== -->
+        <!-- Sección de bienvenida con gradiente de fondo definido en CSS -->
+        <section class="hero" aria-label="Sección de bienvenida">
+            <div class="hero-content">
+                <h2>Bienvenido a Refugio Salvaje</h2>
+                <p>Descubre el fascinante mundo de la naturaleza. Explora, aprende y ayuda a conservar la biodiversidad de nuestro planeta.</p>
+                <a href="articulos.html" class="btn" aria-label="Explorar el directorio de artículos">Explorar el Directorio Completo</a>
+            </div>
+        </section>
+
+        <!-- ==================== ARTÍCULOS DESTACADOS ==================== -->
+        <!-- Usa CSS Grid (grid-template-columns con auto-fit) para layout responsivo -->
+        <section class="featured" aria-label="Artículos destacados">
+            <div class="container">
+                <h2>Artículos Destacados</h2>
+                <!-- Grid de tarjetas: se adapta automáticamente al espacio disponible -->
+                <div class="featured-grid">
+
+                    <!-- Tarjeta 1: León Africano -->
+                    <div class="featured-card">
+                        <img src="img/leon.jpg" alt="León Africano en la sabana" class="featured-image-img">
+                        <div class="featured-card-body">
+                            <h3>El Rey de la Selva</h3>
+                            <p>Conoce todo sobre los leones, sus hábitats, estructura matriarcal y comportamientos sociales en la sabana africana.</p>
+                            <!-- Botón que abre un modal usando JavaScript (data-modal) -->
+                            <button class="link btn-modal" data-modal="modal-leon-inicio" aria-label="Leer más sobre el león africano">Leer más →</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Águila Harpía -->
+                    <div class="featured-card">
+                        <img src="img/aguila.jpg" alt="Águila Harpía en vuelo" class="featured-image-img">
+                        <div class="featured-card-body">
+                            <h3>Águilas Majestuosas</h3>
+                            <p>Las aves rapaces más impresionantes del planeta, su increíble visión aguda y sus tácticas de caza aéreas.</p>
+                            <button class="link btn-modal" data-modal="modal-aguila-inicio" aria-label="Leer más sobre el águila harpía">Leer más →</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: Elefante Africano -->
+                    <div class="featured-card">
+                        <img src="img/elefante.jpg" alt="Elefante Africano" class="featured-image-img">
+                        <div class="featured-card-body">
+                            <h3>Gigantes Inteligentes</h3>
+                            <p>Los elefantes y su asombrosa inteligencia, memoria a largo plazo y vínculos familiares inquebrantables.</p>
+                            <button class="link btn-modal" data-modal="modal-elefante-inicio" aria-label="Leer más sobre el elefante africano">Leer más →</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPLORAR POR HÁBITAT ==================== -->
+        <!-- Usa CSS Grid (auto-fit) para mostrar las categorías en tarjetas adaptables -->
+        <section class="categories" aria-label="Explorar por hábitat">
+            <div class="container">
+                <h2>Explora por Hábitat</h2>
+                <!-- Grid de categorías: cada tarjeta es un enlace que filtra los artículos -->
+                <div class="categories-grid">
+                    <a href="articulos.html?habitat=sabana" class="category-card" aria-label="Ver artículos de la sabana">
+                        <img src="img/habitat-sabana.jpg" alt="Sabana africana" class="category-img">
+                        <h3>Sabana</h3>
+                    </a>
+                    <a href="articulos.html?habitat=montaña" class="category-card" aria-label="Ver artículos de montaña">
+                        <img src="img/habitat-montana.jpg" alt="Montaña" class="category-img">
+                        <h3>Montaña</h3>
+                    </a>
+                    <a href="articulos.html?habitat=oceano" class="category-card" aria-label="Ver artículos del océano">
+                        <img src="img/habitat-oceano.jpg" alt="Océano" class="category-img">
+                        <h3>Océano</h3>
+                    </a>
+                    <a href="articulos.html?habitat=bosque" class="category-card" aria-label="Ver artículos del bosque">
+                        <img src="img/habitat-bosque.jpg" alt="Bosque templado" class="category-img">
+                        <h3>Bosque</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== VENTANAS FLOTANTES (MODALES) ==================== -->
+    <!-- Los modales se controlan con JavaScript: classList.add/remove('active') -->
+
+    <!-- Modal: Resumen del León Africano -->
+    <div id="modal-leon-inicio" class="modal" role="dialog" aria-modal="true" aria-label="Resumen del León Africano">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Resumen: El León Africano</h3>
+            <img src="img/leon.jpg" alt="León Africano" class="featured-image-img">
+            <p>Los leones africanos (<em>Panthera leo</em>) requieren vastos territorios para cazar. Un macho dominante puede patrullar áreas de hasta 250 km² para proteger a las crías de otros machos nómadas. Las leonas, verdaderas protagonistas de la manada, cazan de manera cooperativa utilizando tácticas de emboscada.</p>
+            <p>Su conservación depende directamente de frenar la expansión urbana y agrícola sobre la sabana, así como de reducir los conflictos con comunidades ganaderas que conviven con estas poblaciones.</p>
+            <a href="articulos.html" class="btn" style="margin-top:10px;">Ir al artículo completo</a>
+        </div>
+    </div>
+    
+    <!-- Modal: Resumen del Águila Harpía -->
+    <div id="modal-aguila-inicio" class="modal" role="dialog" aria-modal="true" aria-label="Resumen del Águila Harpía">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Resumen: El Águila Harpía</h3>
+            <img src="img/aguila.jpg" alt="Águila Harpía" class="featured-image-img">
+            <p>Capaces de levantar presas que pesan hasta la mitad de su propio peso corporal, las águilas harpías anidan en las copas de los árboles más altos de las selvas tropicales. Sus garras son tan poderosas como las mandíbulas de un rottweiler.</p>
+            <p>Sus poblaciones se han visto amenazadas por la deforestación y la caza, reduciendo su hábitat natural en Centroamérica y Sudamérica.</p>
+            <a href="articulos.html" class="btn" style="margin-top:10px;">Ir al artículo completo</a>
+        </div>
+    </div>
+
+    <!-- Modal: Resumen del Elefante Africano -->
+    <div id="modal-elefante-inicio" class="modal" role="dialog" aria-modal="true" aria-label="Resumen del Elefante Africano">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Resumen: El Elefante Africano</h3>
+            <img src="img/elefante.jpg" alt="Elefante Africano" class="featured-image-img">
+            <p>Se comunican a través de infrasonidos inaudibles para el ser humano, vibraciones que viajan kilómetros por el suelo y son captadas por las almohadillas sensibles de las patas de otros elefantes. Esta red de comunicación les permite coordinar movimientos migratorios.</p>
+            <p>Lamentablemente, la reducción del 30% de su población en las últimas décadas se debió a la caza ilegal por el marfil y la fragmentación de sus rutas migratorias naturales.</p>
+            <a href="articulos.html" class="btn" style="margin-top:10px;">Ir al artículo completo</a>
+        </div>
+    </div>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <!-- La etiqueta <footer> es semántica HTML5 para el pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Refugio Salvaje. Todos los derechos reservados.</p>
+            <p>Dedicado a la educación sobre naturaleza y conservación animal</p>
+            <!-- El contador de visitas se inserta aquí dinámicamente con JavaScript -->
+        </div>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="main.js"></script>
+</body>
+</html>

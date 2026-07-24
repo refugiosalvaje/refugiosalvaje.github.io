@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Meta viewport para diseño responsivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta description para SEO -->
+    <meta name="description" content="Últimas noticias sobre conservación animal, descubrimientos científicos y avances en la protección de la biodiversidad mundial.">
+    <!-- Título de la página -->
+    <title>Novedades y Conservación – Refugio Salvaje</title>
+    <!-- Hoja de estilos CSS externa -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO Y NAVEGACIÓN ==================== -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="container">
+                <div class="logo">
+                    <h1><img src="img/logo.png" alt="Logo de Refugio Salvaje" style="height:32px; vertical-align:middle; margin-right:8px; border-radius:4px;"> Refugio Salvaje</h1>
+                </div>
+                <!-- Botón hamburguesa: visible solo en móvil, controlado por JavaScript -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="articulos.html">Artículos</a></li>
+                    <li><a href="novedades.html" class="active" aria-current="page">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main>
+
+        <!-- ==================== SECCIÓN DE NOVEDADES ==================== -->
+        <!-- Tarjetas tipo timeline con CSS Grid de 1 columna y Flexbox interno -->
+        <section class="news-section" aria-label="Últimas novedades de conservación">
+            <div class="container">
+                <h2>Últimas Novedades</h2>
+                <!-- Grid de novedades: 1 columna, cada tarjeta usa Flexbox horizontal -->
+                <div class="news-grid">
+                    
+                    <!-- Novedad 1: Descubrimiento en la Amazonía -->
+                    <article class="news-card">
+                        <!-- Panel de fecha con gradiente (Flexbox vertical) -->
+                        <div class="news-date">
+                            <span class="day">26</span>
+                            <span class="month">May</span>
+                        </div>
+                        <!-- Contenido de la novedad -->
+                        <div class="news-content">
+                            <h3>Nuevas Especies Descubiertas en la Amazonía</h3>
+                            <p class="news-category">Selva Tropical</p>
+                            <p class="news-description">
+                                Científicos han descubierto 15 nuevas especies de animales en lo profundo de la selva amazónica. Entre ellas se incluyen ranas, insectos y un pequeño mamífero nunca antes documentado.
+                            </p>
+                            <!-- Botón que abre modal con JavaScript -->
+                            <button class="read-more btn-modal" data-modal="modal-nov1" aria-label="Leer novedad completa sobre descubrimiento en la Amazonía">Leer más en detalle →</button>
+                        </div>
+                    </article>
+
+                    <!-- Novedad 2: Conservación de Elefantes -->
+                    <article class="news-card">
+                        <div class="news-date">
+                            <span class="day">24</span>
+                            <span class="month">May</span>
+                        </div>
+                        <div class="news-content">
+                            <h3>Programa de Conservación de Elefantes Logra Hito Importante</h3>
+                            <p class="news-category">Sabana Africana</p>
+                            <p class="news-description">
+                                Una iniciativa global de conservación ha logrado aumentar la población de elefantes africanos en un 5% durante este año. Los esfuerzos coordinados han reducido la caza furtiva significativamente.
+                            </p>
+                            <button class="read-more btn-modal" data-modal="modal-nov2" aria-label="Leer novedad completa sobre conservación de elefantes">Leer más en detalle →</button>
+                        </div>
+                    </article>
+
+                    <!-- Novedad 3: Inteligencia de los Delfines -->
+                    <article class="news-card">
+                        <div class="news-date">
+                            <span class="day">22</span>
+                            <span class="month">May</span>
+                        </div>
+                        <div class="news-content">
+                            <h3>Investigación: Inteligencia de los Delfines Supera Expectativas</h3>
+                            <p class="news-category">Océano</p>
+                            <p class="news-description">
+                                Un estudio reciente demuestra que los delfines poseen capacidades cognitivas aún más complejas de lo que se pensaba. Pueden reconocer símbolos abstractos y comunicarse con silbidos únicos.
+                            </p>
+                            <button class="read-more btn-modal" data-modal="modal-nov3" aria-label="Leer novedad completa sobre inteligencia de los delfines">Leer más en detalle →</button>
+                        </div>
+                    </article>
+
+                    <!-- Novedad 4: Migración de Mariposas Monarca -->
+                    <article class="news-card">
+                        <div class="news-date">
+                            <span class="day">20</span>
+                            <span class="month">May</span>
+                        </div>
+                        <div class="news-content">
+                            <h3>Récord: Migración de Mariposas Monarca Más Exitosa en una Década</h3>
+                            <p class="news-category">Campos y Praderas</p>
+                            <p class="news-description">
+                                La migración anual de mariposas monarca ha alcanzado números récord este año. Se estima que 100 millones de mariposas completaron el viaje de más de 3,000 km desde Canadá hasta México.
+                            </p>
+                            <button class="read-more btn-modal" data-modal="modal-nov4" aria-label="Leer novedad completa sobre migración de mariposas monarca">Leer más en detalle →</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN DE NEWSLETTER (SUSCRIPCIÓN) ==================== -->
+        <!-- Formulario de suscripción validado con JavaScript en main.js -->
+        <section class="newsletter" aria-label="Suscripción a novedades">
+            <div class="container">
+                <h2>Suscríbete a Nuestras Novedades</h2>
+                <p>Recibe actualizaciones sobre nuevos artículos y novedades de conservación animal en tu correo</p>
+                <!-- Formulario de newsletter: Flexbox para alinear input y botón -->
+                <form class="newsletter-form contact-form" onsubmit="return false;">
+                    <input type="email" name="email_suscripcion" placeholder="Tu correo electrónico" required aria-label="Campo de correo electrónico para suscripción" aria-required="true">
+                    <button type="submit" class="btn" aria-label="Suscribirse al boletín">Suscribirse</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== VENTANAS FLOTANTES (MODALES) DE NOVEDADES ==================== -->
+    <!-- Modales controlados con JavaScript: classList.add/remove('active') -->
+
+    <!-- Modal Novedad 1: Descubrimiento en la Amazonía -->
+    <div id="modal-nov1" class="modal" role="dialog" aria-modal="true" aria-label="Detalle: Descubrimiento en la Amazonía">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Descubrimiento Científico en la Amazonía</h3>
+            <p>El equipo de investigación del Instituto Smithsonian de Biología Tropical pasó más de 6 meses internado en zonas inexploradas de la Amazonía peruana. Utilizando cámaras trampa con sensores infrarrojos y técnicas de ADN ambiental (eDNA), lograron identificar 15 especies completamente nuevas para la ciencia.</p>
+            <p>El hallazgo más notable fue un pequeño roedor nocturno del género <em>Neusticomys</em>, que posee adaptaciones únicas para la vida arbórea: dedos con almohadillas adhesivas similares a las de los geckos y una cola prensil que le permite moverse por las copas de los árboles más altos, lejos de los depredadores terrestres como serpientes y jaguares.</p>
+            <p>Los investigadores planean nuevas expediciones para catalogar la flora asociada a estos microhábitats y establecer áreas de protección prioritaria antes de que la frontera agrícola amenace estas zonas vírgenes. El descubrimiento refuerza la teoría de que la Amazonía alberga aún miles de especies desconocidas.</p>
+        </div>
+    </div>
+
+    <!-- Modal Novedad 2: Conservación de Elefantes -->
+    <div id="modal-nov2" class="modal" role="dialog" aria-modal="true" aria-label="Detalle: Conservación de Elefantes">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Hito Histórico en la Sabana Africana</h3>
+            <p>La reducción del 38% en la caza furtiva se logró gracias a una combinación de tecnología de vanguardia y cooperación comunitaria. Los guardabosques de Kenia y Tanzania ahora utilizan drones térmicos que vuelan durante la noche y pueden detectar el calor corporal de cazadores ilegales a kilómetros de distancia.</p>
+            <p>Además, se implementaron collares GPS de última generación con conectividad satelital en tiempo real sobre más de 500 elefantes. Las patrullas locales reciben alertas inmediatas en sus teléfonos cuando un elefante se desvía de sus rutas habituales, lo que podría indicar que está siendo perseguido o que cercas ilegales bloquean sus corredores migratorios.</p>
+            <p>El aspecto más innovador del programa ha sido la inclusión de las comunidades Maasai como socios activos: los ganaderos reciben compensaciones económicas justas por los daños causados por elefantes a sus cultivos, eliminando la motivación de envenenarlos. Este modelo de «conservación comunitaria» está siendo replicado en Botswana y Zimbabwe.</p>
+        </div>
+    </div>
+
+    <!-- Modal Novedad 3: Inteligencia de los Delfines -->
+    <div id="modal-nov3" class="modal" role="dialog" aria-modal="true" aria-label="Detalle: Inteligencia de los Delfines">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Cognición Marina: La Inteligencia de los Delfines</h3>
+            <p>El estudio, publicado en la revista <em>Proceedings of the National Academy of Sciences</em>, reveló que los delfines nariz de botella (<em>Tursiops truncatus</em>) se asignan «nombres» mediante silbidos de firma únicos que desarrollan durante el primer año de vida y mantienen hasta la vejez. Cuando un delfín escucha una grabación de su silbido de firma, responde activamente, algo que no ocurre con silbidos de otros individuos.</p>
+            <p>Además, los investigadores del Instituto de Biología Marina de Sarasota demostraron que los delfines pueden coordinar tácticas de pesca complejas en tiempo real. En aguas poco profundas de Florida, se observó a delfines creando anillos de barro con sus colas para atrapar peces, una técnica que requiere planificación, comunicación y roles asignados.</p>
+            <p>Los resultados sugieren un nivel de autoconciencia comparable al de los grandes simios y los elefantes. Los delfines se reconocen en espejos (pasan el «test del espejo»), pueden comprender señales abstractas y planificar acciones futuras, lo que plantea importantes cuestiones éticas sobre su cautiverio en acuarios y parques temáticos.</p>
+        </div>
+    </div>
+
+    <!-- Modal Novedad 4: Migración de Mariposas Monarca -->
+    <div id="modal-nov4" class="modal" role="dialog" aria-modal="true" aria-label="Detalle: Migración de Mariposas Monarca">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>El Viaje Épico de la Mariposa Monarca</h3>
+            <p>El éxito de esta migración récord se atribuye directamente a las campañas masivas de plantación de algodoncillo (<em>Asclepias</em>) a lo largo de la ruta migratoria en América del Norte. Esta planta es el único alimento de las orugas monarca, y su recuperación tras décadas de destrucción por el uso de herbicidas ha sido vital para el repunte de la especie.</p>
+            <p>Lo más asombroso de esta migración es que ninguna mariposa individual completa el viaje de ida y vuelta. El recorrido de más de 4,000 km desde los bosques de oyamel en Michoacán, México, hasta el sur de Canadá requiere entre 3 y 4 generaciones. Sin embargo, la generación que nace en otoño, llamada «generación Matusalén», vive hasta 8 meses (frente a las 2-6 semanas de las generaciones de verano) y es la que realiza todo el viaje de regreso a México, un lugar que nunca antes han visitado.</p>
+            <p>Los científicos aún no comprenden completamente cómo las monarcas navegan con tal precisión hasta los mismos árboles que usaron sus bisabuelas. Se cree que utilizan una combinación de brújula solar, campo magnético terrestre y una antena biológica sensible a los rayos ultravioleta. Este fenómeno sigue siendo uno de los misterios más fascinantes de la biología.</p>
+        </div>
+    </div>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Refugio Salvaje. Todos los derechos reservados.</p>
+            <p>Dedicado a la educación sobre naturaleza y conservación animal</p>
+            <!-- El contador de visitas se inserta aquí dinámicamente con JavaScript (localStorage) -->
+        </div>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="main.js"></script>
+</body>
+</html>

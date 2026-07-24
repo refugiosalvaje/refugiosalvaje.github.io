@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Codificación de caracteres UTF-8 -->
+    <meta charset="UTF-8"/>
+    <!-- Meta viewport para diseño responsivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Meta description para SEO -->
+    <meta name="description" content="Artículos educativos sobre fauna silvestre: León Africano, Águila Harpía, Elefante Africano, Tiburón Blanco y Oso Pardo.">
+    <!-- Título de la página -->
+    <title>Artículos de Naturaleza – Refugio Salvaje</title>
+    <!-- Hoja de estilos CSS externa -->
+    <link rel="stylesheet" href="estilos.css"/>
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO Y NAVEGACIÓN ==================== -->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="container">
+                <div class="logo">
+                    <h1><img src="img/logo.png" alt="Logo de Refugio Salvaje" style="height:32px; vertical-align:middle; margin-right:8px; border-radius:4px;"> Refugio Salvaje</h1>
+                </div>
+                <!-- Botón hamburguesa para menú móvil (controlado con JavaScript) -->
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="articulos.html" class="active" aria-current="page">Artículos</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <main>
+
+        <!-- ==================== BARRA DE BÚSQUEDA ==================== -->
+        <!-- Sección de búsqueda: el input se conecta con JavaScript para filtrar artículos en tiempo real -->
+        <section class="search-section" aria-label="Buscar artículos">
+            <div class="container">
+                <h2>Buscar Artículos</h2>
+                <p>Escribe el nombre del animal, hábitat o cualquier término para filtrar los resultados al instante.</p>
+                <!-- Formulario de búsqueda: onsubmit="return false" evita el envío real -->
+                <form action="#" class="search-form" onsubmit="return false;">
+                    <!-- El evento keyup en este input se maneja desde main.js para filtrar en tiempo real -->
+                    <input type="text" id="searchInput" class="search-bar" placeholder="Busca por nombre (ej. leon, águila) o hábitat (sabana, océano)..." aria-label="Campo de búsqueda de artículos"/>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== CATÁLOGO DE ARTÍCULOS ==================== -->
+        <!-- Usa CSS Grid con auto-fill para crear un layout adaptable -->
+        <section class="articles" aria-label="Catálogo de artículos sobre fauna silvestre">
+            <div class="container">
+                <!-- El id="articlesGrid" se usa desde JavaScript para filtrar las tarjetas -->
+                <div class="articles-grid" id="articlesGrid">
+                    
+                    <!-- Artículo 1: León Africano -->
+                    <article class="article-card">
+                        <img src="img/leon.jpg" alt="León africano en la sabana" class="article-image-img">
+                        <div class="article-content">
+                            <!-- Badge de hábitat -->
+                            <span class="article-habitat">Sabana</span>
+                            <h3>León Africano</h3>
+                            <p class="article-description">El león (Panthera leo) es un mamífero carnívoro de la familia de los félidos y uno de los cinco grandes felinos del género Panthera. Los machos destacan por su melena, y las hembras son las principales cazadoras de la manada, trabajando en equipo con tácticas de emboscada.</p>
+                            <div class="article-details">
+                                <!-- data-modal indica qué modal abrir (manejado por JavaScript) -->
+                                <button class="btn btn-modal" data-modal="modal-leon" aria-label="Leer artículo completo del León Africano">Leer más a fondo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artículo 2: Águila Harpía -->
+                    <article class="article-card">
+                        <img src="img/aguila.jpg" alt="Águila Harpía en vuelo" class="article-image-img">
+                        <div class="article-content">
+                            <span class="article-habitat">Montaña</span>
+                            <h3>Águila Harpía</h3>
+                            <p class="article-description">El águila harpía (Harpia harpyja) es la rapaz más poderosa de las Américas. Posee una constitución maciza, cabeza y pico pesados para desprender la carne de su presa, y garras formidables capaces de ejercer más de 50 kg de presión.</p>
+                            <div class="article-details">
+                                <button class="btn btn-modal" data-modal="modal-aguila" aria-label="Leer artículo completo del Águila Harpía">Leer más a fondo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artículo 3: Elefante Africano -->
+                    <article class="article-card">
+                        <img src="img/elefante.jpg" alt="Elefante africano caminando" class="article-image-img">
+                        <div class="article-content">
+                            <span class="article-habitat">Sabana</span>
+                            <h3>Elefante Africano</h3>
+                            <p class="article-description">Los elefantes africanos (Loxodonta africana) son los animales terrestres más grandes que existen en la actualidad. Tienen un cerebro altamente desarrollado y muestran comportamientos complejos como el duelo, la empatía y el uso de herramientas.</p>
+                            <div class="article-details">
+                                <button class="btn btn-modal" data-modal="modal-elefante" aria-label="Leer artículo completo del Elefante Africano">Leer más a fondo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artículo 4: Tiburón Blanco -->
+                    <article class="article-card">
+                        <img src="img/tiburon.jpg" alt="Tiburón Blanco nadando" class="article-image-img">
+                        <div class="article-content">
+                            <span class="article-habitat">Océano</span>
+                            <h3>Tiburón Blanco</h3>
+                            <p class="article-description">El gran tiburón blanco (Carcharodon carcharias) es un superdepredador que ha existido durante más de 400 millones de años. Su papel en la cima de la cadena trófica mantiene el equilibrio de todo el ecosistema marino.</p>
+                            <div class="article-details">
+                                <button class="btn btn-modal" data-modal="modal-tiburon" aria-label="Leer artículo completo del Tiburón Blanco">Leer más a fondo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Artículo 5: Oso Pardo -->
+                    <article class="article-card">
+                        <img src="img/oso.jpg" alt="Oso Pardo en el bosque" class="article-image-img">
+                        <div class="article-content">
+                            <span class="article-habitat">Bosque Templado</span>
+                            <h3>Oso Pardo</h3>
+                            <p class="article-description">El oso pardo (Ursus arctos) es uno de los carnívoros terrestres más grandes del mundo. A pesar de su tamaño imponente, su dieta es omnívora y en gran parte vegetariana. Son excelentes pescadores de salmón durante las migraciones.</p>
+                            <div class="article-details">
+                                <button class="btn btn-modal" data-modal="modal-oso" aria-label="Leer artículo completo del Oso Pardo">Leer más a fondo</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TABLA DE DATOS DE CONSERVACIÓN ==================== -->
+        <!-- Tabla HTML estilizada que muestra datos del estado de conservación (UICN) -->
+        <section class="table-section" aria-label="Tabla de estado de conservación">
+            <div class="container">
+                <h2>Estado de Conservación</h2>
+                <!-- El div.table-container permite scroll horizontal en móvil -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <!-- Encabezado de la tabla con etiqueta semántica <thead> -->
+                        <thead>
+                            <tr>
+                                <th>Animal</th>
+                                <th>Nombre Científico</th>
+                                <th>Hábitat</th>
+                                <th>Estado UICN</th>
+                                <th>Población Estimada</th>
+                            </tr>
+                        </thead>
+                        <!-- Cuerpo de la tabla con etiqueta semántica <tbody> -->
+                        <tbody>
+                            <tr>
+                                <td>León Africano</td>
+                                <td><em>Panthera leo</em></td>
+                                <td>Sabana</td>
+                                <td><span class="table-badge vulnerable">Vulnerable</span></td>
+                                <td>~25,000</td>
+                            </tr>
+                            <tr>
+                                <td>Águila Harpía</td>
+                                <td><em>Harpia harpyja</em></td>
+                                <td>Montaña / Selva</td>
+                                <td><span class="table-badge vulnerable">Casi Amenazada</span></td>
+                                <td>~50,000</td>
+                            </tr>
+                            <tr>
+                                <td>Elefante Africano</td>
+                                <td><em>Loxodonta africana</em></td>
+                                <td>Sabana</td>
+                                <td><span class="table-badge peligro">En Peligro</span></td>
+                                <td>~415,000</td>
+                            </tr>
+                            <tr>
+                                <td>Tiburón Blanco</td>
+                                <td><em>Carcharodon carcharias</em></td>
+                                <td>Océano</td>
+                                <td><span class="table-badge vulnerable">Vulnerable</span></td>
+                                <td>~3,500</td>
+                            </tr>
+                            <tr>
+                                <td>Oso Pardo</td>
+                                <td><em>Ursus arctos</em></td>
+                                <td>Bosque Templado</td>
+                                <td><span class="table-badge seguro">Preocupación Menor</span></td>
+                                <td>~200,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== VENTANAS FLOTANTES (MODALES) DE ARTÍCULOS ==================== -->
+    <!-- Cada modal se abre/cierra con JavaScript manipulando classList -->
+
+    <!-- Modal León Africano -->
+    <div id="modal-leon" class="modal" role="dialog" aria-modal="true" aria-label="Artículo completo: León Africano">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>León Africano (<em>Panthera leo</em>)</h3>
+            <img src="img/leon.jpg" alt="León Africano" class="featured-image-img">
+
+            <p><strong>Comportamiento social y estructura de la manada:</strong> A diferencia de la mayoría de los felinos que son animales solitarios, los leones son altamente sociables y viven en grupos familiares llamados manadas. Una manada típica consiste en un grupo de hembras emparentadas entre sí (madres, hijas, hermanas, tías), sus crías, y de uno a tres machos adultos que defienden el territorio. Las leonas son las encargadas principales de la caza y lo hacen de forma coordinada, rodeando a la presa y atacando desde diferentes ángulos. La tasa de éxito de la caza aumenta drásticamente cuando trabajan en equipo y cazan de noche, aprovechando su excelente visión nocturna, que es seis veces más sensible a la luz que la del ser humano.</p>
+
+            <p><strong>Ecología y hábitat en la sabana:</strong> El león africano habita principalmente las sabanas y praderas del África subsahariana, aunque históricamente su rango se extendía desde el norte de África hasta la India. Requieren extensos territorios que pueden abarcar entre 20 y 400 km², dependiendo de la disponibilidad de presas y agua. Sus presas favoritas incluyen ñus, cebras, búfalos e impalas. Un león macho adulto puede consumir hasta 40 kg de carne en una sola comida. Los machos defienden el territorio marcándolo con orina, rugidos (audibles a más de 8 km de distancia) y patrullando los límites constantemente.</p>
+
+            <p><strong>Estado de conservación y amenazas:</strong> Clasificado como <em>Vulnerable</em> por la Unión Internacional para la Conservación de la Naturaleza (UICN). La población de leones africanos ha disminuido un 43% en las últimas dos décadas, pasando de aproximadamente 200,000 ejemplares hace un siglo a menos de 25,000 en la actualidad. Las principales amenazas incluyen la pérdida y fragmentación de su hábitat por la expansión agrícola, los conflictos con ganaderos que envenenan o cazan leones para proteger su ganado, y la caza furtiva de trofeos. Organizaciones como el Programa de Conservación del León Africano trabajan para crear corredores ecológicos que conecten las poblaciones aisladas y fomenten la convivencia entre humanos y depredadores.</p>
+        </div>
+    </div>
+
+    <!-- Modal Águila Harpía -->
+    <div id="modal-aguila" class="modal" role="dialog" aria-modal="true" aria-label="Artículo completo: Águila Harpía">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Águila Harpía (<em>Harpia harpyja</em>)</h3>
+            <img src="img/aguila.jpg" alt="Águila Harpía" class="featured-image-img">
+
+            <p><strong>Anatomía y capacidades físicas:</strong> El águila harpía es considerada la rapaz más poderosa de las Américas y una de las más grandes del mundo. Con una envergadura alar que puede alcanzar los 2 metros y garras que miden hasta 13 centímetros (más largas que las de un oso grizzly), esta ave es una cazadora formidable. Sus patas ejercen una presión de más de 50 kilogramos por centímetro cuadrado, suficiente para triturar los huesos de sus presas. Posee una cresta de plumas eréctiles en la cabeza que funciona como una antena parabólica para direccionar las ondas de sonido hacia sus oídos, mejorando su capacidad auditiva en los densos bosques tropicales.</p>
+
+            <p><strong>Estrategias de caza y ecología:</strong> A diferencia de muchas águilas que cazan al vuelo, la harpía es una depredadora del dosel arbóreo. Utiliza las ramas de los árboles gigantes como perchas de emboscada, lanzándose con velocidad y precisión sobre monos, perezosos, guacamayos y otros animales del dosel. Son capaces de levantar presas que pesan hasta la mitad de su propio peso corporal y volar con ellas hasta su nido. Cada pareja reproductiva necesita entre 5,000 y 10,000 hectáreas de bosque continuo para sobrevivir, construyen enormes nidos de hasta 1.5 metros de diámetro en las copas de los árboles más altos, que reutilizan año tras año.</p>
+
+            <p><strong>Conservación y situación actual:</strong> Catalogada como <em>Casi Amenazada</em> a nivel global, aunque en varios países de Centroamérica ya se encuentra en peligro crítico o localmente extinta. La principal amenaza es la deforestación tropical: cuando se tala un bosque, las águilas harpías pierden no solo su sitio de anidación sino toda su fuente de alimento. En Panamá, donde es el ave nacional, se han implementado programas exitosos de reproducción en cautiverio y reintroducción. En Brasil, el Instituto Nacional de Pesquisas da Amazônia monitorea las poblaciones restantes usando transmisores satelitales para mapear sus movimientos y proteger los árboles donde anidan.</p>
+        </div>
+    </div>
+
+    <!-- Modal Elefante Africano -->
+    <div id="modal-elefante" class="modal" role="dialog" aria-modal="true" aria-label="Artículo completo: Elefante Africano">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Elefante Africano (<em>Loxodonta africana</em>)</h3>
+            <img src="img/elefante.jpg" alt="Elefante Africano" class="featured-image-img">
+
+            <p><strong>Inteligencia, emoción y comportamiento social:</strong> Los elefantes poseen uno de los cerebros más grandes y complejos del reino animal, con aproximadamente 300 mil millones de neuronas. Son capaces de sentir empatía profunda, utilizar herramientas (ramas como matamoscas, troncos para rascarse), y se ha documentado ampliamente que muestran señales de dolor y duelo profundo ante la muerte de sus congéneres, permaneciendo junto al cuerpo durante horas e incluso regresando al lugar semanas después. Las matriarcas, hembras mayores que lideran los grupos familiares, almacenan en su memoria rutas migratorias y ubicaciones de fuentes de agua que pueden datar de hace más de 50 años.</p>
+
+            <p><strong>Anatomía única – la trompa:</strong> La trompa del elefante es una fusión única de la nariz y el labio superior, y contiene alrededor de 40,000 músculos y tendones (en comparación, todo el cuerpo humano tiene 639 músculos). La usan para respirar, oler, beber agua (pueden aspirar hasta 12 litros de una sola vez), agarrar objetos tan pequeños como una moneda, emitir sonidos de comunicación, y como tubo de snorkel al cruzar ríos profundos. Además, se comunican mediante infrasonidos de frecuencias tan bajas (entre 1 y 20 Hz) que son inaudibles para el oído humano, pero que viajan kilómetros a través del suelo y son captadas por las almohadillas sensibles de las patas de otros elefantes, funcionando como un sistema de comunicación a larga distancia.</p>
+
+            <p><strong>Crisis de conservación:</strong> En peligro grave por la caza furtiva motivada por el tráfico ilegal de marfil. A principios del siglo XX se estimaban entre 3 y 5 millones de elefantes en África; hoy quedan menos de 415,000. Cada año se matan ilegalmente entre 20,000 y 30,000 elefantes por sus colmillos. La fragmentación de sus rutas migratorias por la construcción de carreteras, cercas y asentamientos humanos es otra amenaza crítica, ya que los elefantes necesitan recorrer cientos de kilómetros entre fuentes de agua y zonas de alimentación según las estaciones. La prohibición del comercio internacional de marfil y los programas de patrullas anti-caza furtiva con drones y GPS han logrado reducir las cifras en algunos países del este de África.</p>
+        </div>
+    </div>
+
+    <!-- Modal Tiburón Blanco -->
+    <div id="modal-tiburon" class="modal" role="dialog" aria-modal="true" aria-label="Artículo completo: Tiburón Blanco">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Tiburón Blanco (<em>Carcharodon carcharias</em>)</h3>
+            <img src="img/tiburon.jpg" alt="Tiburón Blanco" class="featured-image-img">
+
+            <p><strong>Evolución y fisiología extraordinaria:</strong> Los tiburones han estado en la Tierra por más de 450 millones de años, sobreviviendo a cinco extinciones masivas, incluida la que eliminó a los dinosaurios. Son un milagro de la evolución marina: su esqueleto está hecho completamente de cartílago (no de hueso), lo que les otorga mayor flexibilidad y ligereza en el agua. El tiburón blanco puede alcanzar los 6 metros de longitud y pesar más de 2 toneladas. Tiene una piel recubierta de dentículos dérmicos, pequeñas escamas con forma de dientes que reducen la turbulencia y le permiten nadar de forma más eficiente, un principio que los ingenieros han replicado en trajes de natación olímpicos y recubrimientos para barcos.</p>
+
+            <p><strong>Sentidos sobrenaturales y técnicas de caza:</strong> El tiburón blanco posee un arsenal sensorial sin igual. Las «Ampollas de Lorenzini» son electrorreceptores distribuidos en su hocico que le permiten detectar campos electromagnéticos tan débiles como los producidos por el latido del corazón de una presa enterrada bajo la arena a varios metros de distancia. Su olfato puede detectar una gota de sangre diluida en un millón de litros de agua. Además, poseen la línea lateral, un sistema de canales llenos de fluido que detecta vibraciones y cambios de presión en el agua. Al cazar focas, ejecutan un ataque vertical desde las profundidades a velocidades de hasta 40 km/h, saliendo completamente del agua en espectaculares «breaching».</p>
+
+            <p><strong>El mito de los ataques y conservación:</strong> A pesar de la fama de depredador despiadado que les ha dado Hollywood, los ataques a humanos son estadísticamente extremadamente raros: se registran menos de 80 ataques no provocados al año en todo el mundo, de los cuales menos de 5 son mortales. Es mucho más probable morir por un rayo o por una caída de coco que por un tiburón. Sin embargo, los tiburones blancos están clasificados como <em>Vulnerables</em> por la UICN. Cada año, los humanos matan aproximadamente 100 millones de tiburones de todas las especies, principalmente por la práctica del aleteo (shark finning) para la sopa de aleta de tiburón, y la captura incidental en redes de pesca comercial. Sin los tiburones, las poblaciones de peces medianos crecerían descontroladamente y devastarían los arrecifes de coral y las praderas de pastos marinos.</p>
+        </div>
+    </div>
+
+    <!-- Modal Oso Pardo -->
+    <div id="modal-oso" class="modal" role="dialog" aria-modal="true" aria-label="Artículo completo: Oso Pardo">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Cerrar ventana">&times;</button>
+            <h3>Oso Pardo (<em>Ursus arctos</em>)</h3>
+            <img src="img/oso.jpg" alt="Oso Pardo" class="featured-image-img">
+
+            <p><strong>Hibernación – un prodigio fisiológico:</strong> Durante el invierno, los osos pardos entran en un estado de letargo profundo conocido como hibernación que puede durar entre 5 y 7 meses. Su ritmo cardíaco disminuye de 40 latidos por minuto a solo 8, su temperatura corporal desciende varios grados, y su metabolismo se reduce hasta en un 75%. Durante este período, el oso no come, no bebe, no orina ni defeca, sobreviviendo exclusivamente de las enormes reservas de grasa que acumuló durante el otoño (pueden ganar hasta 180 kg antes de hibernar). Lo más fascinante desde el punto de vista médico es que, a diferencia de los humanos, sus músculos y huesos no se atrofian durante estos meses de inactividad total, un fenómeno que los científicos estudian para prevenir la osteoporosis y la atrofia muscular en astronautas y pacientes encamados.</p>
+
+            <p><strong>Dieta omnívora y rol ecológico:</strong> A pesar de clasificarse como carnívoro y poseer un sistema digestivo diseñado para la carne, la dieta del oso pardo es sorprendentemente variada y hasta en un 90% vegetal: bayas, raíces, brotes, frutos secos, hierbas y miel constituyen la mayor parte de su alimentación. La proteína animal la obtienen de carroña, insectos (especialmente hormigas y larvas), y ocasionalmente peces como el salmón durante los espectaculares desoves en los ríos de Alaska y Kamchatka. Este comportamiento pesquero tiene un impacto ecológico enorme: al llevar los restos de salmón al bosque, los osos fertilizan el suelo con nitrógeno y fósforo marino, nutrientes que los árboles absorben. Estudios han demostrado que los árboles cercanos a ríos con osos tienen un crecimiento hasta tres veces más rápido.</p>
+
+            <p><strong>Distribución y conservación:</strong> El oso pardo es una de las especies de carnívoros con mayor distribución geográfica, habitando desde los bosques templados de Europa y Asia hasta las tundras de Alaska y las montañas Rocosas de Norteamérica. Sin embargo, su población ha sufrido dramáticas reducciones: en Europa fue exterminado en la mayor parte de su rango histórico, y en los Estados Unidos continentales pasó de ocupar el territorio desde California hasta las Grandes Llanuras a estar confinado a pequeñas bolsas en Montana, Wyoming e Idaho. Los esfuerzos de conservación como el Interagency Grizzly Bear Study Team han logrado recuperar poblaciones en Yellowstone de menos de 200 individuos en 1975 a más de 700 en la actualidad. La clave del éxito ha sido la creación de corredores ecológicos que conectan las poblaciones aisladas y la educación de las comunidades rurales sobre el manejo de residuos para evitar encuentros con osos.</p>
+        </div>
+    </div>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Refugio Salvaje. Todos los derechos reservados.</p>
+            <p>Dedicado a la educación sobre naturaleza y conservación animal</p>
+            <!-- El contador de visitas se inserta aquí dinámicamente con JavaScript (localStorage) -->
+        </div>
+    </footer>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script src="main.js"></script>
+</body>
+</html>

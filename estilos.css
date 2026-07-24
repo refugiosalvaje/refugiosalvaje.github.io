@@ -1,0 +1,1819 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* Reset universal: elimina márgenes y paddings por defecto del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* El padding y border se incluyen dentro del width/height */
+}
+
+/* =========================VARIABLES CSS============================== */
+:root {
+    /* Paleta de colores principales (tonos verdes naturales) */
+    --color-verde-oscuro: #1b4d2f;
+    --color-verde-medio: #2d7a4a;
+    --color-verde-claro: #4a9d6f;
+    --color-negro: #1a1a1a;
+    --color-blanco: #ffffff;
+    --color-gris-claro: #f5f5f5;
+    --color-gris-medio: #e0e0e0;
+    --color-verde-acepto: #5cb85c;
+
+    /* Transición reutilizable para efectos hover y focus */
+    --transition-suave: transform 0.2s ease, 
+                        background-color 0.2s ease, 
+                        color 0.2s ease, 
+                        box-shadow 0.2s ease,
+                        border-color 0.2s ease;
+
+    /* Sombras para efecto de elevación (material design) */
+    --shadow-premium: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-premium-hover: 0 6px 18px rgba(27, 77, 47, 0.12);
+}
+
+/* Scroll suave al navegar entre secciones con anclas (#) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos base del body: tipografía y colores generales */
+body {
+    font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+    overflow-x: hidden; /* Evita scroll horizontal no deseado */
+}
+
+/* Contenedor principal para centrar el contenido con ancho máximo */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Reset de estilos para enlaces */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-suave);
+}
+
+/* =========================ANIMACIONES============================ */
+
+/* Entrada desde abajo con desvanecimiento (fade + translate) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aparición gradual simple */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Deslizamiento desde arriba (usado en menú hamburguesa) */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aparición con escala (usado en modales) */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Aplicación de animación fadeInUp a todos los componentes de tarjeta */
+.hero-content, 
+.featured-card, 
+.category-card, 
+.article-card, 
+.news-card,
+.contact-card,
+.info-box,
+.table-container {
+    animation: fadeInUp 0.5s ease-out both;
+}
+
+/* Efecto escalonado: cada tarjeta aparece con un delay diferente para efecto cascada */
+.featured-grid > *:nth-child(1), .articles-grid > *:nth-child(1), .news-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.featured-grid > *:nth-child(2), .articles-grid > *:nth-child(2), .news-grid > *:nth-child(2) { animation-delay: 0.12s; }
+.featured-grid > *:nth-child(3), .articles-grid > *:nth-child(3), .news-grid > *:nth-child(3) { animation-delay: 0.18s; }
+.featured-grid > *:nth-child(4), .articles-grid > *:nth-child(4), .news-grid > *:nth-child(4) { animation-delay: 0.24s; }
+.articles-grid > *:nth-child(5) { animation-delay: 0.30s; }
+.categories-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.categories-grid > *:nth-child(2) { animation-delay: 0.09s; }
+.categories-grid > *:nth-child(3) { animation-delay: 0.13s; }
+.categories-grid > *:nth-child(4) { animation-delay: 0.17s; }
+.categories-grid > *:nth-child(5) { animation-delay: 0.21s; }
+.categories-grid > *:nth-child(6) { animation-delay: 0.25s; }
+
+/* ========================BARRA DE NAVEGACIÓN (NAV)============================== */
+.navbar {
+    background: rgba(27, 77, 47, 0.92);
+    backdrop-filter: blur(12px);          /* Efecto de desenfoque de fondo (glassmorphism) */
+    -webkit-backdrop-filter: blur(12px);  /* Soporte para Safari */
+    color: var(--color-blanco);
+    padding: 16px 0;
+    position: sticky;  /* La barra se queda pegada al tope al hacer scroll */
+    top: 0;
+    z-index: 1000;     /* Se mantiene encima de todo el contenido */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: var(--transition-suave);
+}
+
+/* Efecto de navbar al hacer scroll: se oscurece y reduce padding */
+.navbar.scrolled {
+    background: rgba(27, 77, 47, 0.98);
+    padding: 10px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Layout del navbar: Flexbox para distribuir logo y menú */
+.navbar .container {
+    display: flex;                    /* Activa Flexbox */
+    justify-content: space-between;  /* Logo a la izquierda, menú a la derecha */
+    align-items: center;             /* Centrado vertical */
+    position: relative;
+}
+
+/* Estilo del logo */
+.navbar .logo h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Menú de navegación: Flexbox horizontal */
+.nav-menu {
+    display: flex;      /* Flexbox para alinear los links horizontalmente */
+    list-style: none;   /* Quita los bullets de la lista */
+    gap: 32px;          /* Espacio entre cada link */
+}
+
+/* Estilos de los links del menú */
+.nav-menu a {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    position: relative;
+    font-size: 15px;
+    padding: 6px 0;
+}
+
+/* Estado hover y activo del menú */
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--color-blanco);
+    opacity: 1;
+}
+
+/* Subrayado animado para el link activo */
+.nav-menu a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--color-verde-acepto);
+    border-radius: 2px;
+}
+
+/* =============================== SECCIÓN PRINCIPAL DE BIENVENIDA =============================== */
+.hero {
+    background: url('img/hero-bg-day.jpg') center/cover no-repeat;
+    color: var(--color-blanco);
+    padding: 140px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Overlay oscuro sobre la imagen del hero para legibilidad del texto */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(27, 77, 47, 0.75) 0%, rgba(26, 26, 26, 0.6) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;         /* Se coloca por encima del pseudo-elemento decorativo */
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero h2 {
+    font-size: 52px;
+    margin-bottom: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* =============================== BOTONES ===============================*/
+.btn {
+    display: inline-block;
+    background: var(--color-verde-acepto);
+    color: var(--color-blanco);
+    padding: 14px 38px;
+    border-radius: 50px;    /* Bordes completamente redondeados */
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(92, 184, 92, 0.35);
+    transition: var(--transition-suave);
+}
+
+/* Efecto hover: se eleva y cambia de color */
+.btn:hover {
+    background: var(--color-verde-oscuro);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(27, 77, 47, 0.45);
+}
+
+/* =============================== SECCIÓN DE ARTÍCULOS DESTACADOS =============================== */
+.featured {
+    padding: 90px 20px;
+    background: var(--color-gris-claro);
+}
+
+/* Títulos de secciones: estilo compartido con pseudo-elemento decorativo */
+.featured h2, 
+.categories h2, 
+.news-section h2,
+.articles h2,
+.table-section h2,
+.contact-section h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+    color: var(--color-verde-oscuro);
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 800;
+}
+
+/* Línea decorativa debajo de los títulos de sección */
+.featured h2::after, 
+.categories h2::after, 
+.news-section h2::after,
+.articles h2::after,
+.table-section h2::after,
+.contact-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--color-verde-medio);
+    border-radius: 2px;
+}
+
+/* Grid de artículos destacados: CSS Grid con auto-fit */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Tarjeta de artículo destacado */
+.featured-card {
+    background: var(--color-blanco);
+    border-radius: 12px;
+    padding: 0;
+    text-align: center;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-suave);
+    border: 1px solid var(--color-gris-medio);
+    overflow: hidden;
+}
+
+/* Efecto hover: se eleva la tarjeta */
+.featured-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-premium-hover);
+    border-color: var(--color-verde-claro);
+}
+
+.featured-card .featured-image-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;     /* La imagen cubre el contenedor sin deformarse */
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+.featured-card-body {
+    padding: 30px 25px 35px;
+}
+
+.featured-image {
+    font-size: 60px;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.featured-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: var(--color-verde-oscuro);
+    font-weight: 700;
+}
+
+.featured-card p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+/* Botón tipo link para "Leer más" */
+.link {
+    color: var(--color-verde-medio);
+    font-weight: 700;
+    display: inline-block;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    transition: var(--transition-suave);
+}
+
+.link:hover {
+    border-bottom-color: var(--color-verde-medio);
+    padding-left: 5px;
+}
+
+/* =============================== SECCIÓN DE CATEGORÍAS / HÁBITATS =============================== */
+.categories {
+    padding: 90px 20px;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjeta de categoría con gradiente */
+.category-card {
+    background: linear-gradient(135deg, var(--color-verde-claro) 0%, var(--color-verde-medio) 100%);
+    color: var(--color-blanco);
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-suave);
+    box-shadow: var(--shadow-premium);
+}
+
+/* Efecto hover: se agranda y eleva */
+.category-card:hover {
+    transform: scale(1.06) translateY(-4px);
+    box-shadow: 0 12px 25px rgba(27, 77, 47, 0.2);
+}
+
+.category-icon {
+    font-size: 50px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Imagen circular dentro de la tarjeta de categoría */
+.category-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;         /* Hace la imagen circular */
+    margin-bottom: 15px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* =============================== BARRA DE BÚSQUEDA =============================== */
+.search-section {
+    background: linear-gradient(135deg, var(--color-negro) 0%, var(--color-verde-oscuro) 100%);
+    color: var(--color-blanco);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.search-section h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.search-section p {
+    font-size: 15px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 500px;
+    padding: 16px 24px;
+    border: 2px solid var(--color-verde-medio);
+    border-radius: 50px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--color-blanco);
+    color: var(--color-negro);
+    transition: var(--transition-suave);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto focus: brillo verde y ligero agrandamiento */
+.search-bar:focus {
+    outline: none;
+    border-color: var(--color-verde-acepto);
+    box-shadow: 0 0 20px rgba(92, 184, 92, 0.4);
+    transform: scale(1.01);
+}
+
+.search-bar::placeholder {
+    color: #999;
+}
+
+/* =============================== SECCIÓN DE ARTÍCULOS =============================== */
+.articles {
+    padding: 90px 20px;
+    background: var(--color-gris-claro);
+}
+
+/* Grid de artículos: auto-fill crea columnas automáticas que se adaptan */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Tarjeta de artículo: usa Flexbox para organizar contenido verticalmente */
+.article-card {
+    background: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-suave);
+    border: 1px solid var(--color-gris-medio);
+    display: flex;               /* Flexbox vertical */
+    flex-direction: column;      /* Imagen arriba, contenido abajo */
+}
+
+/* Efecto hover: elevación */
+.article-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-premium-hover);
+    border-color: var(--color-verde-claro);
+}
+
+.article-image {
+    font-size: 80px;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--color-verde-claro) 0%, var(--color-verde-medio) 100%);
+}
+
+/* Contenido del artículo: Flexbox para que el botón quede siempre abajo */
+.article-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;         /* Ocupa todo el espacio disponible */
+}
+
+.article-card h3 {
+    font-size: 21px;
+    color: var(--color-verde-oscuro);
+    padding: 24px 24px 0;
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Badge de hábitat */
+.article-habitat {
+    font-size: 12px;
+    color: var(--color-verde-medio);
+    padding: 4px 24px;
+    font-weight: 700;
+    text-transform: uppercase;     /* Texto en mayúsculas */
+    letter-spacing: 0.5px;
+}
+
+.article-description {
+    padding: 16px 24px;
+    color: #555;
+    text-align: justify;
+    line-height: 1.6;
+    font-size: 15px;
+    flex-grow: 1;         /* Empuja el botón hacia abajo */
+}
+
+.article-details {
+    padding: 0 24px 24px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;       /* Los badges se envuelven si no caben */
+}
+
+.detail-badge {
+    display: inline-block;
+    background: rgba(74, 157, 111, 0.15);
+    color: var(--color-verde-oscuro);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Mensaje cuando no hay resultados en la búsqueda */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 20px;
+    color: #999;
+    grid-column: 1 / -1;   /* Ocupa todas las columnas del grid */
+}
+
+/* =============================== TABLA DE DATOS DE CONSERVACIÓN =============================== */
+.table-section {
+    padding: 90px 20px;
+    background: var(--color-blanco);
+}
+
+.table-container {
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto;      /* Permite scroll horizontal en pantallas pequeñas */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    border: 1px solid var(--color-gris-medio);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;   /* Elimina espacios entre celdas */
+    font-size: 15px;
+    text-align: left;
+    background-color: var(--color-blanco);
+}
+
+/* Cabecera de la tabla */
+.data-table th {
+    background-color: var(--color-verde-oscuro);
+    color: var(--color-blanco);
+    padding: 18px 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+/* Celdas de la tabla */
+.data-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-gris-medio);
+    color: #444;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Efecto hover en filas de la tabla */
+.data-table tbody tr {
+    transition: var(--transition-suave);
+}
+
+.data-table tbody tr:hover {
+    background-color: rgba(74, 157, 111, 0.08);
+}
+
+/* Badges de estado de conservación (UICN) */
+.table-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.table-badge.peligro {
+    background-color: #fce8e6;
+    color: #c5221f;
+}
+
+.table-badge.vulnerable {
+    background-color: #feeed8;
+    color: #b06000;
+}
+
+.table-badge.seguro {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+/* =============================== SECCIÓN DE NOVEDADES =============================== */
+.news-section {
+    padding: 90px 20px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr;    /* Una sola columna */
+    gap: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de novedad: Flexbox horizontal (fecha a la izquierda, contenido a la derecha) */
+.news-card {
+    background: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    display: flex;          /* Flexbox horizontal */
+    gap: 0;
+    transition: var(--transition-suave);
+    border: 1px solid var(--color-gris-medio);
+}
+
+/* Efecto hover: deslizamiento lateral */
+.news-card:hover {
+    box-shadow: var(--shadow-premium-hover);
+    transform: translateX(6px);
+    border-color: var(--color-verde-claro);
+}
+
+/* Panel de fecha con gradiente */
+.news-date {
+    background: linear-gradient(135deg, var(--color-verde-oscuro) 0%, var(--color-verde-medio) 100%);
+    color: var(--color-blanco);
+    padding: 24px;
+    text-align: center;
+    min-width: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.news-date .day {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.news-date .month {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.news-content {
+    padding: 24px;
+    flex: 1;    /* Ocupa el espacio restante */
+}
+
+.news-content h3 {
+    font-size: 20px;
+    color: var(--color-verde-oscuro);
+    margin-bottom: 8px;
+    margin-top: 0;
+    font-weight: 700;
+}
+
+.news-category {
+    font-size: 12px;
+    color: var(--color-verde-medio);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.news-description {
+    color: #555;
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* Botón de "Leer más" en novedades */
+.read-more {
+    color: var(--color-verde-medio);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-block;
+    padding: 5px 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition-suave);
+}
+
+.read-more:hover {
+    border-bottom-color: var(--color-verde-medio);
+    padding-left: 5px;
+}
+
+/* =============================== FORMULARIO DE CONTACTO =============================== */
+.contact-section {
+    padding: 90px 20px;
+    background: var(--color-gris-claro);
+}
+
+/* CSS Grid con grid-template-areas. */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;           /* Columna del formulario más ancha */
+    grid-template-rows: auto auto auto;            /* Tres filas automáticas */
+    grid-template-areas:
+        "formulario  video"                        /* Fila 1: formulario a la izquierda, video a la derecha */
+        "formulario  info1"                        /* Fila 2: formulario continúa, primera info a la derecha */
+        "formulario  info2";                       /* Fila 3: formulario continúa, segunda info a la derecha */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Asignación de áreas a los elementos hijos del grid */
+.contact-card {
+    grid-area: formulario;                         /* Ocupa el área "formulario" (se extiende en las 3 filas) */
+    background: var(--color-blanco);
+    border-radius: 16px;
+    padding: 45px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid var(--color-gris-medio);
+}
+
+/* Contenedor del video en el sidebar */
+.info-sidebar {
+    display: contents;
+}
+
+/* Video multimedia */
+.info-box.media-box {
+    grid-area: video;
+    background: var(--color-negro);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    border: none;
+    padding: 0;
+    align-self: start;
+}
+
+/* Cajas de información en el sidebar */
+.info-box {
+    background: var(--color-blanco);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid var(--color-gris-medio);
+}
+
+/* Primera caja de info (Consultas): se asigna al área "info1" */
+.info-sidebar .info-box:nth-child(2) {
+    grid-area: info1;
+}
+
+/* Segunda caja de info (Misión): se asigna al área "info2" */
+.info-sidebar .info-box:nth-child(3) {
+    grid-area: info2;
+}
+
+.contact-card h3 {
+    color: var(--color-verde-oscuro);
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.contact-card > p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Grupos del formulario */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--color-verde-oscuro);
+}
+
+/* Campos de formulario (input, select, textarea) */
+.form-control {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--color-gris-medio);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--color-negro);
+    transition: var(--transition-suave);
+    background-color: #fafafa;
+}
+
+/* Estado focus: borde verde y sombra suave */
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-verde-claro);
+    background-color: var(--color-blanco);
+    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.15);
+}
+
+/* Estado de error en campo de formulario */
+.form-control.form-error {
+    border-color: #e74c3c;
+    background-color: #fef5f5;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
+}
+
+/* Mensaje de error debajo del campo */
+.field-error-msg {
+    display: block;
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 500;
+    animation: slideDown 0.2s ease-out;
+}
+
+/* Textarea con resize vertical */
+textarea.form-control {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.info-box h3 {
+    color: var(--color-verde-oscuro);
+    margin-bottom: 12px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.info-box p {
+    color: #555;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* Contenedor multimedia responsivo */
+.media-player {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border: none;
+}
+
+/* =============================== SECCIÓN DE NEWSLETTER =============================== */
+.newsletter {
+    background: linear-gradient(135deg, var(--color-verde-oscuro) 0%, var(--color-verde-medio) 100%);
+    color: var(--color-blanco);
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.newsletter p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* Formulario de newsletter: Flexbox para alinear input y botón */
+.newsletter-form {
+    display: flex;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 250px;
+    padding: 14px 24px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-size: 14px;
+    font-family: inherit;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: var(--transition-suave);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.newsletter-form input.form-error {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.25);
+}
+
+.newsletter-form input::placeholder {
+    color: #999;
+}
+
+.newsletter-form button {
+    padding: 14px 38px;
+}
+
+/* =============================== ALERTA DE ÉXITO =============================== */
+.success-alert {
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.success-alert.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.success-alert-content {
+    background: linear-gradient(135deg, #e6f4ea 0%, #d4edda 100%);
+    border: 2px solid var(--color-verde-claro);
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(74, 157, 111, 0.15);
+}
+
+.success-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.success-alert-content p {
+    color: var(--color-verde-oscuro);
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.success-alert-close {
+    background: var(--color-verde-medio);
+    color: var(--color-blanco);
+    border: none;
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: var(--transition-suave);
+}
+
+.success-alert-close:hover {
+    background: var(--color-verde-oscuro);
+    transform: translateY(-1px);
+}
+
+/* =============================== CONTADOR DE VISITAS =============================== */
+.visit-counter {
+    margin-top: 12px;
+    font-size: 13px;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.visit-counter span {
+    font-weight: 700;
+    color: var(--color-verde-acepto);
+}
+
+/* =============================== BOTÓN VOLVER ARRIBA =============================== */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--color-verde-medio);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(27, 77, 47, 0.3);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Estado visible: aparece con animación */
+.scroll-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Efecto hover del botón */
+.scroll-top-btn:hover {
+    background: var(--color-verde-oscuro);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(27, 77, 47, 0.4);
+}
+
+/* =============================== FOOTER =============================== */
+.footer {
+    background: var(--color-negro);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 4px solid var(--color-verde-medio);
+}
+
+/* CSS Grid con áreas nombradas en el footer */
+.footer .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "copyright"
+        "dedicatoria"
+        "visitas";
+    gap: 8px;
+    justify-items: center;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 14.5px;
+    opacity: 0.8;
+}
+
+.footer p:first-child {
+    grid-area: copyright;
+}
+
+.footer p:nth-child(2) {
+    grid-area: dedicatoria;
+}
+
+.footer .visit-counter {
+    grid-area: visitas;
+}
+
+/* =============================== DISEÑO RESPONSIVO =============================== */
+
+/* --- TABLET: pantallas medianas (hasta 1024px) --- */
+@media (max-width: 1024px) {
+    /* Reducir padding del hero en tablets */
+    .hero {
+        padding: 90px 20px;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    /* El grid de contacto pasa a una sola columna en tablet */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "formulario"
+            "video"
+            "info1"
+            "info2";
+    }
+
+    /* Reducir tamaños de fuente en secciones */
+    .featured h2,
+    .categories h2,
+    .news-section h2,
+    .contact-section h2,
+    .table-section h2,
+    .articles h2 {
+        font-size: 30px;
+    }
+}
+
+/* --- MÓVIL: pantallas pequeñas (hasta 768px) --- */
+@media (max-width: 768px) {
+    /* Reducir gaps del menú */
+    .nav-menu {
+        gap: 20px;
+        font-size: 14px;
+    }
+
+    .navbar .logo h1 {
+        font-size: 20px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .featured h2,
+    .categories h2,
+    .news-section h2,
+    .contact-section h2,
+    .table-section h2,
+    .articles h2 {
+        font-size: 28px;
+    }
+
+    /* Grids se adaptan a columnas más estrechas */
+    .featured-grid,
+    .categories-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .featured-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .category-card:hover {
+        transform: scale(1.04);
+    }
+
+    /* Artículos en una sola columna */
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Novedades: cambiar layout de horizontal a vertical */
+    .news-card {
+        flex-direction: column;
+    }
+
+    .news-date {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 15px;
+        min-width: auto;
+        padding: 16px 24px;
+    }
+    
+    .news-date .month {
+        margin-top: 0;
+    }
+
+    /* Contacto en una sola columna */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "formulario"
+            "video"
+            "info1"
+            "info2";
+    }
+
+    /* Newsletter vertical en móvil */
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input {
+        min-width: 100%;
+    }
+
+    /* Modal más compacto en móvil */
+    .modal-content {
+        padding: 28px 22px;
+        margin: 15px;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    /* Scroll-to-top más pequeño en móvil */
+    .scroll-top-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* --- MÓVIL PEQUEÑO: pantallas muy pequeñas (hasta 480px) --- */
+@media (max-width: 480px) {
+    .navbar .container {
+        flex-wrap: wrap;
+    }
+
+    .nav-menu a.active::after {
+        display: none;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* Reducir padding de secciones */
+    .featured,
+    .categories,
+    .articles,
+    .news-section,
+    .contact-section,
+    .table-section {
+        padding: 60px 15px;
+    }
+
+    /* Todo en una columna */
+    .featured-grid,
+    .categories-grid,
+    .articles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        padding: 30px 20px;
+    }
+
+    .category-icon {
+        font-size: 40px;
+    }
+
+    .article-image {
+        font-size: 60px;
+        padding: 25px;
+    }
+
+    .contact-card {
+        padding: 30px 20px;
+    }
+
+    .newsletter {
+        padding: 50px 15px;
+    }
+
+    .newsletter h2 {
+        font-size: 26px;
+    }
+}
+
+/* =============================== IMÁGENES DE ARTÍCULOS Y DESTACADOS =============================== */
+.article-image-img, .featured-image-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-gris-medio);
+}
+
+.featured-image-img {
+    height: 180px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* Imagen dentro de modal */
+.modal-content .featured-image-img {
+    border-radius: 10px;
+    height: 200px;
+    margin-bottom: 20px;
+    border-bottom: none;
+}
+
+/* =============================== MENÚ HAMBURGUESA =============================== */
+.menu-toggle {
+    display: none;          /* Oculto por defecto en desktop */
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: var(--transition-suave);
+}
+
+.menu-toggle:hover {
+    opacity: 0.8;
+}
+
+/* En móvil: mostrar botón hamburguesa y convertir menú en desplegable vertical */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;     /* Se muestra el botón hamburguesa */
+    }
+    .nav-menu {
+        display: none;              /* Menú oculto por defecto en móvil */
+        flex-direction: column;     /* Los links se apilan verticalmente */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--color-verde-oscuro);
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        gap: 10px;
+        animation: slideDown 0.3s ease-out;  /* Animación de entrada */
+    }
+    /* Cuando se agrega la clase .active (con JavaScript), el menú se muestra */
+    .nav-menu.active {
+        display: flex;
+    }
+}
+
+/* =============================== VENTANAS FLOTANTES =============================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);              /* Desenfoque del fondo */
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Estado activo: se muestra con animación */
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Contenido del modal */
+.modal-content {
+    background: var(--color-blanco);
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    animation: scaleIn 0.3s ease-out;        /* Animación de entrada */
+}
+
+/* Botón de cierre del modal */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    color: #666;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-suave);
+}
+
+.close-modal:hover {
+    color: var(--color-blanco);
+    background: var(--color-verde-oscuro);
+}
+
+.modal-content h3 {
+    color: var(--color-verde-oscuro);
+    margin-bottom: 15px;
+    font-size: 24px;
+    padding-right: 30px;
+}
+
+.modal-content p {
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* Scrollbar personalizado para modales (solo navegadores WebKit) */
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-content::-webkit-scrollbar-track {
+    background: var(--color-gris-claro);
+    border-radius: 3px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+    background: var(--color-verde-claro);
+    border-radius: 3px;
+}
+
+/* =============================== BOTÓN PARA ALTERNAR ENTRE OSCURO Y CLARO =============================== */
+.dark-mode-toggle {
+    background: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--color-blanco);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-suave);
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.dark-mode-toggle:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: rotate(20deg);
+}
+
+/* =============================== MODO OSCURO =============================== */
+
+/* --- Variables del tema oscuro --- */
+[data-theme="dark"] {
+    --color-negro: #e8e8e8;
+    --color-blanco: #121212;
+    --color-gris-claro: #1a1a1a;
+    --color-gris-medio: #2a2a2a;
+    --shadow-premium: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-premium-hover: 0 6px 18px rgba(74, 157, 111, 0.2);
+}
+
+/* --- Body en modo oscuro --- */
+[data-theme="dark"] body {
+    background-color: #121212;
+    color: #e8e8e8;
+}
+
+/* --- Navbar en modo oscuro --- */
+[data-theme="dark"] .navbar {
+    background: rgba(18, 18, 18, 0.95);
+    border-bottom-color: rgba(74, 157, 111, 0.2);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .navbar .logo h1 {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .nav-menu a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .nav-menu a:hover,
+[data-theme="dark"] .nav-menu a.active {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .navbar.scrolled {
+    background: rgba(18, 18, 18, 0.98);
+}
+
+/* --- Hero en modo oscuro: overlay más denso --- */
+[data-theme="dark"] .hero {
+    background: url('img/hero-bg-night.jpg') center/cover no-repeat;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .hero h2,
+[data-theme="dark"] .hero p {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .hero::before {
+    background: linear-gradient(135deg, rgba(18, 18, 18, 0.85) 0%, rgba(27, 77, 47, 0.65) 100%);
+}
+
+/* --- Tarjetas en modo oscuro --- */
+[data-theme="dark"] .featured-card,
+[data-theme="dark"] .article-card,
+[data-theme="dark"] .news-card,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .info-box,
+[data-theme="dark"] .table-container {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+[data-theme="dark"] .featured-card:hover,
+[data-theme="dark"] .article-card:hover,
+[data-theme="dark"] .news-card:hover {
+    border-color: var(--color-verde-claro);
+}
+
+/* --- Textos en modo oscuro --- */
+[data-theme="dark"] .featured-card p,
+[data-theme="dark"] .article-description,
+[data-theme="dark"] .news-description,
+[data-theme="dark"] .info-box p,
+[data-theme="dark"] .contact-card > p {
+    color: #b0b0b0;
+}
+
+[data-theme="dark"] .featured-card h3,
+[data-theme="dark"] .article-card h3,
+[data-theme="dark"] .news-content h3,
+[data-theme="dark"] .contact-card h3,
+[data-theme="dark"] .info-box h3 {
+    color: var(--color-verde-claro);
+}
+
+/* --- Títulos de sección en modo oscuro --- */
+[data-theme="dark"] .featured h2,
+[data-theme="dark"] .categories h2,
+[data-theme="dark"] .news-section h2,
+[data-theme="dark"] .articles h2,
+[data-theme="dark"] .table-section h2,
+[data-theme="dark"] .contact-section h2,
+[data-theme="dark"] .search-section h2,
+[data-theme="dark"] .newsletter h2 {
+    color: var(--color-verde-claro);
+}
+
+/* --- Secciones de fondo en modo oscuro --- */
+[data-theme="dark"] .featured,
+[data-theme="dark"] .articles,
+[data-theme="dark"] .contact-section {
+    background: #151515;
+}
+
+[data-theme="dark"] .categories,
+[data-theme="dark"] .news-section {
+    background: #121212;
+}
+
+[data-theme="dark"] .table-section {
+    background: #121212;
+}
+
+/* --- Barra de búsqueda en modo oscuro --- */
+[data-theme="dark"] .search-section {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1b4d2f 100%);
+}
+
+[data-theme="dark"] .search-section p {
+    color: #e8e8e8;
+}
+
+[data-theme="dark"] .search-bar {
+    background: #1e1e1e;
+    color: #e8e8e8;
+    border-color: var(--color-verde-medio);
+}
+
+[data-theme="dark"] .search-bar::placeholder {
+    color: #777;
+}
+
+/* --- Tabla en modo oscuro --- */
+[data-theme="dark"] .data-table {
+    background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .data-table td {
+    color: #ccc;
+    border-bottom-color: #333;
+}
+
+[data-theme="dark"] .data-table tbody tr:hover {
+    background-color: rgba(74, 157, 111, 0.12);
+}
+
+/* --- Formulario en modo oscuro --- */
+[data-theme="dark"] .form-control {
+    background-color: #1a1a1a;
+    color: #e8e8e8;
+    border-color: #333;
+}
+
+[data-theme="dark"] .form-control:focus {
+    background-color: #222;
+    border-color: var(--color-verde-claro);
+}
+
+[data-theme="dark"] .form-group label {
+    color: var(--color-verde-claro);
+}
+
+/* --- Newsletter en modo oscuro --- */
+[data-theme="dark"] .newsletter {
+    background: linear-gradient(135deg, #0f3d1f 0%, #1b4d2f 100%);
+}
+
+[data-theme="dark"] .newsletter p {
+    color: #e8e8e8;
+}
+
+[data-theme="dark"] .newsletter-form input {
+    background: #1e1e1e;
+    color: #e8e8e8;
+}
+
+/* --- Modales en modo oscuro --- */
+[data-theme="dark"] .modal-content {
+    background: #1e1e1e;
+}
+
+[data-theme="dark"] .modal-content h3 {
+    color: var(--color-verde-claro);
+}
+
+[data-theme="dark"] .modal-content p {
+    color: #b0b0b0;
+}
+
+[data-theme="dark"] .close-modal {
+    color: #999;
+}
+
+[data-theme="dark"] .close-modal:hover {
+    color: #fff;
+    background: var(--color-verde-oscuro);
+}
+
+/* --- Footer en modo oscuro --- */
+[data-theme="dark"] .footer {
+    background: #0a0a0a;
+    border-top-color: var(--color-verde-medio);
+}
+
+[data-theme="dark"] .footer p {
+    color: #e8e8e8;
+}
+
+[data-theme="dark"] .visit-counter {
+    color: #e8e8e8;
+}
+
+/* --- Badges en modo oscuro --- */
+[data-theme="dark"] .detail-badge {
+    background: rgba(74, 157, 111, 0.2);
+    color: var(--color-verde-claro);
+}
+
+/* --- Botón link en modo oscuro --- */
+[data-theme="dark"] .link,
+[data-theme="dark"] .read-more {
+    color: var(--color-verde-claro);
+}
+
+/* --- Alerta de éxito en modo oscuro --- */
+[data-theme="dark"] .success-alert-content {
+    background: linear-gradient(135deg, #1a3326 0%, #1e3a2a 100%);
+    border-color: var(--color-verde-medio);
+}
+
+[data-theme="dark"] .success-alert-content p {
+    color: #c8e6c9;
+}
+
+/* --- Scroll-to-top en modo oscuro --- */
+[data-theme="dark"] .scroll-top-btn {
+    background: var(--color-verde-oscuro);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .scroll-top-btn:hover {
+    background: var(--color-verde-medio);
+}
+
+/* --- Scrollbar del modal en modo oscuro --- */
+[data-theme="dark"] .modal-content::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+[data-theme="dark"] .modal-content::-webkit-scrollbar-thumb {
+    background: var(--color-verde-medio);
+}
+
+/* --- Menú hamburguesa en modo oscuro (móvil) --- */
+@media (max-width: 768px) {
+    [data-theme="dark"] .nav-menu {
+        background: #1a1a1a;
+    }
+}
+
+/* --- Imágenes con borde en modo oscuro --- */
+[data-theme="dark"] .featured-card .featured-image-img,
+[data-theme="dark"] .article-image-img {
+    border-bottom-color: #333;
+}
+
+/* --- Category cards en modo oscuro --- */
+[data-theme="dark"] .category-card {
+    background: linear-gradient(135deg, #1b4d2f 0%, #0f3d1f 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .category-img {
+    border-color: rgba(74, 157, 111, 0.4);
+}
+
+/* --- Tabla badge en modo oscuro --- */
+[data-theme="dark"] .table-badge.peligro {
+    background-color: rgba(197, 34, 31, 0.2);
+    color: #f28b82;
+}
+
+[data-theme="dark"] .table-badge.vulnerable {
+    background-color: rgba(176, 96, 0, 0.2);
+    color: #fdd663;
+}
+
+[data-theme="dark"] .table-badge.seguro {
+    background-color: rgba(19, 115, 51, 0.2);
+    color: #81c995;
+}
+
+/* --- News date panel en modo oscuro --- */
+[data-theme="dark"] .news-date {
+    background: linear-gradient(135deg, #0f3d1f 0%, #1b4d2f 100%);
+}
+
+/* --- No results message en modo oscuro --- */
+[data-theme="dark"] .no-results {
+    color: #777;
+}
